@@ -1,0 +1,233 @@
+/* ============================================================
+ * Metaviz Outreach — standalone "app" chrome.
+ * Scoped to body.mvo-app so the rest of wp-admin is untouched.
+ * ============================================================ */
+
+:root {
+	--mvo-sidebar-w: 248px;
+	--mvo-topbar-h: 60px;
+	--mvo-navy: #0f172a;
+	--mvo-navy-2: #1e293b;
+	--mvo-accent: #6366f1;
+	--mvo-accent-2: #818cf8;
+	--mvo-muted: #94a3b8;
+}
+
+/* --- Hide WordPress chrome on our pages --- */
+body.mvo-app #adminmenumain,
+body.mvo-app #adminmenuback,
+body.mvo-app #adminmenuwrap,
+body.mvo-app #wpadminbar,
+body.mvo-app #wpfooter {
+	display: none !important;
+}
+body.mvo-app.wp-toolbar {
+	padding-top: 0 !important;
+}
+body.mvo-app #wpcontent {
+	margin-left: var(--mvo-sidebar-w) !important;
+	padding-left: 0 !important;
+}
+body.mvo-app #wpbody,
+body.mvo-app #wpbody-content {
+	margin-left: 0 !important;
+	float: none !important;
+	width: auto !important;
+}
+body.mvo-app #wpbody-content {
+	padding: calc( var(--mvo-topbar-h) + 8px ) 28px 60px 28px;
+	box-sizing: border-box;
+}
+body.mvo-app #wpwrap {
+	overflow-x: hidden;
+}
+body.mvo-app #wpbody-content > .wrap,
+body.mvo-app .mvo-wrap {
+	margin: 0 auto;
+	max-width: 1180px;
+}
+body.mvo-app {
+	background: #f1f4f9;
+}
+
+/* --- Sidebar --- */
+.mvo-sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: var(--mvo-sidebar-w);
+	height: 100vh;
+	background: var(--mvo-navy);
+	color: #e2e8f0;
+	display: flex;
+	flex-direction: column;
+	z-index: 100000;
+	box-shadow: 2px 0 12px rgba(15, 23, 42, .18);
+}
+.mvo-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 20px 22px;
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: .2px;
+	color: #fff;
+	border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.mvo-brand .dashicons {
+	color: var(--mvo-accent-2);
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+}
+.mvo-nav {
+	flex: 1;
+	padding: 14px 12px;
+	overflow-y: auto;
+}
+.mvo-nav-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 14px;
+	margin: 2px 0;
+	border-radius: 9px;
+	color: #cbd5e1;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	transition: background .15s, color .15s;
+}
+.mvo-nav-link .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	color: var(--mvo-muted);
+}
+.mvo-nav-link:hover {
+	background: var(--mvo-navy-2);
+	color: #fff;
+}
+.mvo-nav-link:hover .dashicons {
+	color: var(--mvo-accent-2);
+}
+.mvo-nav-link.active {
+	background: linear-gradient( 90deg, var(--mvo-accent), var(--mvo-accent-2) );
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(99, 102, 241, .35);
+}
+.mvo-nav-link.active .dashicons {
+	color: #fff;
+}
+.mvo-sidebar-foot {
+	padding: 14px 18px;
+	border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.mvo-sidebar-foot a {
+	color: var(--mvo-muted);
+	text-decoration: none;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.mvo-sidebar-foot a:hover {
+	color: #fff;
+}
+.mvo-sidebar-foot .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* --- Topbar --- */
+.mvo-topbar {
+	position: fixed;
+	top: 0;
+	left: var(--mvo-sidebar-w);
+	right: 0;
+	height: var(--mvo-topbar-h);
+	background: #fff;
+	border-bottom: 1px solid #e2e8f0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 28px;
+	z-index: 99999;
+}
+.mvo-topbar-title {
+	font-size: 17px;
+	font-weight: 600;
+	color: #0f172a;
+}
+.mvo-topbar-user {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: #475569;
+	font-weight: 500;
+}
+.mvo-topbar-user .dashicons {
+	background: #eef2ff;
+	color: var(--mvo-accent);
+	border-radius: 50%;
+	padding: 6px;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* --- Content polish to match the app look --- */
+body.mvo-app .mvo-wrap > h1,
+body.mvo-app .wrap > h1 {
+	font-size: 22px;
+	font-weight: 700;
+	color: #0f172a;
+	margin: 8px 0 16px;
+}
+body.mvo-app h2 {
+	color: #1e293b;
+}
+body.mvo-app .wp-list-table {
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+body.mvo-app .form-table th {
+	color: #334155;
+}
+body.mvo-app .button-primary,
+body.mvo-app .mvo-wrap .button-primary {
+	background: var(--mvo-accent);
+	border-color: var(--mvo-accent);
+	border-radius: 8px;
+	box-shadow: none;
+	text-shadow: none;
+	padding: 4px 16px;
+	height: auto;
+	line-height: 2;
+}
+body.mvo-app .button-primary:hover {
+	background: #4f46e5;
+	border-color: #4f46e5;
+}
+body.mvo-app .mvo-card {
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+	border-color: #e9edf3;
+}
+body.mvo-app .mvo-num {
+	color: var(--mvo-accent);
+}
+
+/* Responsive: collapse to icon labels off, stack on small screens. */
+@media screen and (max-width: 782px) {
+	:root { --mvo-sidebar-w: 60px; }
+	.mvo-brand-text,
+	.mvo-nav-link span:not(.dashicons),
+	.mvo-sidebar-foot a span:not(.dashicons) { display: none; }
+	.mvo-topbar { left: 60px; }
+}
